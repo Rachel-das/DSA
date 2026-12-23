@@ -1,26 +1,19 @@
 class Solution {
 public:
     vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
-        map<int,int>mpp1;
+        unordered_set<int>st;
+        vector<int>result;
         for(int i=0;i<nums1.size();i++)
         {
-            mpp1[nums1[i]]++;
+            st.insert(nums1[i]);
         }
-        unordered_map<int,int>mpp2;
         for(int j=0;j<nums2.size();j++)
         {
-            for(auto it:mpp1)
+            if(st.find(nums2[j])!=st.end())
             {
-                if(nums2[j]==it.first)
-                {
-                    mpp2[nums2[j]]++;
-                }
+                result.push_back(nums2[j]);
+                st.erase(nums2[j]);
             }
-        }
-        vector<int> result;
-        for(auto it:mpp2)
-        {
-            result.push_back(it.first);
         }
         return result;
     }
